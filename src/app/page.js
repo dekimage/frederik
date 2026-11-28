@@ -377,8 +377,6 @@ export const LargeTitle = ({ title }) => {
   );
 };
 
-/** Client hero (email attachment): add `home-hero-wolfskin.jpg` to `/public/` or set Firestore `images/hero.url`. */
-const LOCAL_HERO_FALLBACK = "/home-hero-wolfskin.jpg";
 /** Same wording on EN and NL site per client brief; Ethnocentric styling in hero overlay. */
 const HERO_TAGLINE_EN = "Capturing moments, creating memories";
 
@@ -399,12 +397,9 @@ const HomePage = observer(() => {
 
         if (docSnap.exists() && docSnap.data()?.url) {
           setHeroImage(docSnap.data().url);
-        } else {
-          setHeroImage(LOCAL_HERO_FALLBACK);
         }
       } catch (error) {
         console.error("Error fetching hero image:", error);
-        setHeroImage(LOCAL_HERO_FALLBACK);
       } finally {
         setLoading(false);
       }
@@ -419,16 +414,17 @@ const HomePage = observer(() => {
       <div className="relative h-[60vh] min-h-[400px] max-h-[600px] overflow-hidden">
         {loading ? (
           <ImageSkeleton className="w-full h-full" />
-        ) : (
+        ) : heroImage ? (
           <RemotePhotoImage
-            src={heroImage || LOCAL_HERO_FALLBACK}
+            src={heroImage}
             fill
-            alt="WOLFSKIN Photography"
+            alt=""
             className="object-cover"
-            priority
+            preload
             sizes="100vw"
+            onError={() => setHeroImage(null)}
           />
-        )}
+        ) : null}
         {/* Hero tagline only (no localized welcome title) — Ethnocentric, small */}
         <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center px-4">
           <div className="text-center max-w-4xl">
