@@ -1,5 +1,5 @@
 /**
- * Parses products.csv (WOLFSKIN pricing matrix export) into a flat JSON catalog.
+ * Exports customer prices and availability from products.csv for the storefront.
  * Run: node scripts/normalize-pricing.mjs
  */
 import { parse } from "csv-parse/sync";
@@ -107,7 +107,6 @@ function extractCountrySpans(row) {
     const manufacturing = parseMoneyCell(row[c + 1]);
     const priceEx = parseMoneyCell(row[c + 2]);
     const priceInc = parseMoneyCell(row[c + 3]);
-    const profit = parseMoneyCell(row[c + 4]);
     if (
       !Number.isFinite(shipping) &&
       !Number.isFinite(manufacturing) &&
@@ -116,7 +115,7 @@ function extractCountrySpans(row) {
     ) {
       continue;
     }
-    spans.push({ col: c, shipping, manufacturing, priceEx, priceInc, profit });
+    spans.push({ col: c, shipping, priceEx, priceInc });
   }
   return spans;
 }
@@ -173,12 +172,6 @@ function main() {
 
     const material = slugMaterial(desc);
     const sizeKey = sizeSlug(sizeRaw);
-    const packingType = (row[7] || "").trim();
-    const manufacturingCost = parseMoneyCell(row[2]);
-    const discountPct = String(row[3] || "").trim();
-    const discountEur = parseMoneyCell(row[4]);
-    const manufacturingAfterDiscount = parseMoneyCell(row[5]);
-    const marginLabel = String(row[6] || "").trim();
 
     const spans = extractCountrySpans(row);
     for (const sp of spans) {
@@ -195,19 +188,10 @@ function main() {
         material,
         sizeRaw,
         sizeKey,
-        productLabel: desc.replace(/^"|"$/g, ""),
-        packingType,
-        manufacturingCost,
-        discountPercent: discountPct,
-        discountEur,
-        manufacturingAfterDiscount,
-        marginLabel,
         country,
         shippingCost: sp.shipping,
-        manufacturingCountry: sp.manufacturing,
         priceExShipping: sp.priceEx,
         priceIncShipping: sp.priceInc,
-        profit: sp.profit,
         available,
       });
     }
@@ -241,12 +225,6 @@ function main() {
       if (!sizeRaw || !sizeRaw.includes("cm")) continue;
       const material = slugMaterial(desc);
       const sizeKey = sizeSlug(sizeRaw);
-      const packingType = (row[7] || "").trim();
-      const manufacturingCost = parseMoneyCell(row[2]);
-      const discountPct = String(row[3] || "").trim();
-      const discountEur = parseMoneyCell(row[4]);
-      const manufacturingAfterDiscount = parseMoneyCell(row[5]);
-      const marginLabel = String(row[6] || "").trim();
       const spans = extractCountrySpans(row);
       for (const sp of spans) {
         const country = colToCountry.get(sp.col);
@@ -261,19 +239,10 @@ function main() {
           material,
           sizeRaw,
           sizeKey,
-          productLabel: desc.replace(/^"|"$/g, ""),
-          packingType,
-          manufacturingCost,
-          discountPercent: discountPct,
-          discountEur,
-          manufacturingAfterDiscount,
-          marginLabel,
           country,
           shippingCost: sp.shipping,
-          manufacturingCountry: sp.manufacturing,
           priceExShipping: sp.priceEx,
           priceIncShipping: sp.priceInc,
-          profit: sp.profit,
           available,
         });
       }

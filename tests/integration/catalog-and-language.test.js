@@ -6,8 +6,25 @@ import {
 } from "@/data/storefrontTranslations";
 import { formatAddressLines } from "@/lib/orderUtils";
 import { materialLabel, getCountryLabel } from "@/lib/pricingCatalog";
+import pricing from "@/data/pricingNormalized.json";
 
 describe("catalogue and localization regressions", () => {
+  it("ships only customer-facing fields in the storefront pricing catalogue", () => {
+    const publicFields = [
+      "available",
+      "country",
+      "material",
+      "priceExShipping",
+      "priceIncShipping",
+      "shippingCost",
+      "sizeKey",
+      "sizeRaw",
+    ];
+    expect(pricing.rows.length).toBeGreaterThan(0);
+    for (const row of pricing.rows) {
+      expect(Object.keys(row).sort()).toEqual(publicFields);
+    }
+  });
   it("orders products by admin index with a stable tie break", () => {
     expect(
       sortCatalog([

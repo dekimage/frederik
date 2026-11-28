@@ -7,8 +7,17 @@ import {
   uploadImageBuffer,
 } from "@/lib/cloudinaryMedia";
 import { MAX_IMAGE_UPLOAD_BYTES, validateImageUpload } from "@/lib/imageUpload";
+import { heroSlideAt } from "@/lib/siteMedia";
 
 describe("photography asset safety", () => {
+  it("keeps a legacy hero until an admin replaces or removes the first slide", () => {
+    const legacyUrl = "https://example.test/legacy.jpg";
+    const replacement = { url: "https://example.test/replacement.jpg" };
+    expect(heroSlideAt({}, legacyUrl, 1)).toEqual({ url: legacyUrl });
+    expect(heroSlideAt({ 1: replacement }, legacyUrl, 1)).toEqual(replacement);
+    expect(heroSlideAt({ 1: null }, legacyUrl, 1)).toBeNull();
+    expect(heroSlideAt({}, legacyUrl, 2)).toBeNull();
+  });
   it("retains source files when catalogue images are replaced or removed", async () => {
     const destroy = vi.spyOn(cloudinary.uploader, "destroy");
     await cleanupReplacedImageAsset(

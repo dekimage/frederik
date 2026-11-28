@@ -1,5 +1,6 @@
 import { firestore, FieldValue } from "@/app/firebaseAdmin";
 import { withAdminRoute } from "@/lib/withAdminRoute";
+import { deleteCategoryWithCover } from "@/lib/siteMediaAdmin";
 
 export async function PUT(request, context) {
   return withAdminRoute(request, async () => {
@@ -103,8 +104,8 @@ export async function DELETE(request, context) {
         );
       }
 
-      await firestore.collection("categories").doc(id).delete();
-      return Response.json({ success: true });
+      const cleaned = await deleteCategoryWithCover(category.ref);
+      return Response.json({ success: true, cleanupPending: !cleaned });
     } catch (error) {
       console.error("Error deleting category:", error);
       return Response.json({ error: error.message }, { status: 500 });

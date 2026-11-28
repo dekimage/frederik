@@ -13,8 +13,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+import Image from "next/image";
 import Link from "next/link";
-import RemotePhotoImage from "@/components/RemotePhotoImage";
+import HomeHero from "@/components/HomeHero";
 import { cloudinaryMaxQualityDeliveryUrl } from "@/lib/cloudinaryDeliveryUrl";
 import {
   collection,
@@ -192,43 +193,36 @@ export const CategoriesSection = ({ categories, isFromShop = false }) => {
         />
 
         <div className="grid grid-cols-2 gap-4 sm:p-8">
-          {categories.map((category, index) => (
-            <Link
-              key={category.id}
-              href={
-                isFromShop
-                  ? `/shop/${category.id}`
-                  : `/category/${encodeURIComponent(category.id)}`
-              }
-            >
-              <div
-                ref={(el) => (categoryRefs.current[index] = el)}
-                className="relative group aspect-square rounded-lg overflow-hidden opacity-0 transform translate-y-8 transition-all duration-500"
+          {categories.map((category, index) => {
+            const cover = category.coverAsset?.url || category.image || getImageByCategory(category.name);
+            return (
+              <Link
+                key={category.id}
+                href={`/shop/${encodeURIComponent(category.id)}`}
               >
-                {/* Category Image with Hover Scale */}
-                <div className="w-full h-full transition-transform duration-500 group-hover:scale-150">
-                  <RemotePhotoImage
-                    src={
-                      category.image ||
-                      getImageByCategory(category.name) ||
-                      "/home-hero-wolfskin.jpg"
-                    }
-                    alt={category.name}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                  />
-                </div>
+                <div
+                  ref={(el) => (categoryRefs.current[index] = el)}
+                  className="relative group aspect-square rounded-lg overflow-hidden bg-neutral-900 opacity-0 transform translate-y-8 transition-all duration-500"
+                >
+                  {cover && (
+                    <Image
+                      src={cover}
+                      alt=""
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
+                  )}
 
-                {/* Overlay and Text */}
-                <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 transition-transform duration-500">
-                  <h3 className="font-ethnocentric text-xl md:text-2xl text-white transition-transform duration-500 group-hover:scale-150">
-                    {categoryLabel(category, t)}
-                  </h3>
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover:bg-black/50">
+                    <h3 className="font-ethnocentric text-xl md:text-2xl text-white">
+                      {categoryLabel(category, t)}
+                    </h3>
+                  </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -377,63 +371,16 @@ export const LargeTitle = ({ title }) => {
   );
 };
 
-/** Same wording on EN and NL site per client brief; Ethnocentric styling in hero overlay. */
-const HERO_TAGLINE_EN = "Capturing moments, creating memories";
-
 const HomePage = observer(() => {
   const { t: tr } = useStorefrontLanguage();
-  const [heroImage, setHeroImage] = useState(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // Fetch categories
-        MobxStore.fetchCategories();
-
-        // Fetch hero image
-        const docRef = doc(db, "images", "hero");
-        const docSnap = await getDoc(docRef);
-
-        if (docSnap.exists() && docSnap.data()?.url) {
-          setHeroImage(docSnap.data().url);
-        }
-      } catch (error) {
-        console.error("Error fetching hero image:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
+    MobxStore.fetchCategories();
   }, []);
 
   return (
     <div className={`bg-black text-white min-h-screen ${styles.home}`}>
-      {/* Hero Section */}
-      <div className="relative h-[60vh] min-h-[400px] max-h-[600px] overflow-hidden">
-        {loading ? (
-          <ImageSkeleton className="w-full h-full" />
-        ) : heroImage ? (
-          <RemotePhotoImage
-            src={heroImage}
-            fill
-            alt=""
-            className="object-cover"
-            preload
-            sizes="100vw"
-            onError={() => setHeroImage(null)}
-          />
-        ) : null}
-        {/* Hero tagline only (no localized welcome title) — Ethnocentric, small */}
-        <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center px-4">
-          <div className="text-center max-w-4xl">
-            <p className="font-ethnocentric text-lg sm:text-xl md:text-2xl text-white tracking-wide drop-shadow-lg">
-              {tr(HERO_TAGLINE_EN)}
-            </p>
-          </div>
-        </div>
-      </div>
+      <HomeHero />
       <div className="flex flex-col items-center px-4 sm:px-6 lg:px-8 xl:px-32">
         <AboutSection showBack={false} showWebsiteInfo />
         {MobxStore.categoriesLoading ? (

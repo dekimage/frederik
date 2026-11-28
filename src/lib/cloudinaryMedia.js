@@ -4,6 +4,7 @@ import sharp from "sharp";
 import { storage as adminStorage } from "@/app/firebaseAdmin";
 import { cloudinaryMaxQualityDeliveryUrl } from "@/lib/cloudinaryDeliveryUrl";
 import { MAX_IMAGE_UPLOAD_BYTES } from "@/lib/imageUpload";
+import { SITE_IMAGE_FORMATS } from "@/lib/siteMedia";
 export {
   MAX_IMAGE_UPLOAD_BYTES,
   ALLOWED_IMAGE_MIME_TYPES,
@@ -15,6 +16,8 @@ export const CLOUDINARY_FOLDER_IMAGES =
 
 export const CLOUDINARY_FOLDER_PRODUCTS =
   process.env.CLOUDINARY_FOLDER_PRODUCTS || "portfolio/products";
+
+const SITE_IMAGE_FOLDER = "portfolio/site-media";
 
 function ensureCloudinaryConfigured() {
   const hasTriple =
@@ -93,6 +96,38 @@ export async function destroyCloudinaryByPublicId(publicId) {
     console.warn("[cloudinary] unexpected destroy result:", publicId, result);
   }
   return result;
+}
+
+export function siteImagePublicId(uploadId) {
+  return `${SITE_IMAGE_FOLDER}/${uploadId}`;
+}
+
+export function signSiteImageUpload(uploadId, timestamp) {
+  ensureCloudinaryConfigured();
+  const { api_key, api_secret, cloud_name, upload_prefix } = cloudinary.config();
+  const params = {
+    allowed_formats: SITE_IMAGE_FORMATS.join(","),
+    folder: SITE_IMAGE_FOLDER,
+    overwrite: "false",
+    public_id: uploadId,
+    timestamp,
+  };
+  return {
+    endpoint: `${upload_prefix || "https://api.cloudinary.com"}/v1_1/${cloud_name}/image/upload`,
+    fields: {
+      ...params,
+      api_key,
+      signature: cloudinary.utils.api_sign_request(params, api_secret),
+    },
+  };
+}
+
+export function getUploadedSiteImage(uploadId) {
+  ensureCloudinaryConfigured();
+  return cloudinary.api.resource(siteImagePublicId(uploadId), {
+    resource_type: "image",
+    type: "upload",
+  });
 }
 
 export function resolveFirebaseBucketName() {

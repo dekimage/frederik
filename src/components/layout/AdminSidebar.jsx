@@ -9,6 +9,7 @@ import { isLocalhostHostname } from "@/lib/localhost";
 import {
   HomeIcon,
   ImageIcon,
+  ImagePlus,
   PackageIcon,
   ShoppingCartIcon,
   WrenchIcon,
@@ -21,6 +22,7 @@ import { clearAdminSessionVerification } from "@/lib/adminSessionClient";
 const navigation = [
   { name: "Dashboard", href: "/admin", icon: HomeIcon },
   { name: "Images", href: "/admin/images", icon: ImageIcon },
+  { name: "Homepage & Covers", href: "/admin/site-images", icon: ImagePlus },
   { name: "Products", href: "/admin/products", icon: PackageIcon },
   { name: "Orders", href: "/admin/orders", icon: ShoppingCartIcon },
 ];

@@ -7,7 +7,7 @@ export const ALLOWED_IMAGE_MIME_TYPES = new Set([
   "image/gif",
 ]);
 
-export function validateImageUpload(file) {
+export function validateImageUpload(file, maxBytes = MAX_IMAGE_UPLOAD_BYTES) {
   function fail(message, status) {
     const error = new Error(message);
     error.status = status;
@@ -19,6 +19,6 @@ export function validateImageUpload(file) {
     fail("Unsupported image type. Upload JPEG, PNG, WebP, AVIF, or GIF.", 415);
   if (!Number.isFinite(file.size) || file.size <= 0)
     fail("The uploaded image is empty.", 400);
-  if (file.size > MAX_IMAGE_UPLOAD_BYTES)
-    fail("Image is too large. Maximum upload size is 4 MB.", 413);
+  if (file.size > maxBytes)
+    fail(`Image is too large. Maximum upload size is ${Math.round(maxBytes / 1_000_000)} MB.`, 413);
 }

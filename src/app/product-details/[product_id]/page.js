@@ -82,6 +82,12 @@ const ProductDetailsPage = observer(() => {
               </button>
               <p>{tr("Click to enlarge")}</p>
             </div>
+            {product.description && (
+              <div className={styles.description}>
+                <h2>{tr("Product Description")}</h2>
+                <p>{product.description}</p>
+              </div>
+            )}
           </div>
           <div className={styles.details}>
             <div>
@@ -97,12 +103,6 @@ const ProductDetailsPage = observer(() => {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </div>
-        </div>
-
-        {/* Product Description - Full Width Section */}
-        <div className={styles.description}>
-          <h2>{tr("Product Description")}</h2>
-          <p>{product.description}</p>
         </div>
       </div>
 

@@ -232,14 +232,6 @@ export default function ProductPrintOptions({ productId, product }) {
                   €{Number(quote.priceExShipping * quantity).toFixed(2)}
                 </span>
               </div>
-              {(quote.discountPercent || quote.marginLabel) && (
-                <p className={styles.studio}>
-                  {" "}
-                  {tr("Studio reference: wholesale discount")}{" "}
-                  {quote.discountPercent || ""} {tr("\xB7 margin indicator")}{" "}
-                  {quote.marginLabel || ""}
-                </p>
-              )}
             </>
           )}
         </div>

@@ -29,14 +29,13 @@
 .delivery > :last-child { text-align: right; max-width: 65%; }
 .total { border-top: 1px solid #353b49; padding-top: 12px; align-items: baseline; font-size: 15px; font-weight: 700; color: #fafafa; }
 .total > :last-child { font-size: 24px; white-space: nowrap; }
-.studio { font-size: 11px; line-height: 1.6; color: #9da9ba; }
 .addToCart { height: auto; min-height: 50px; width: 100%; border: 1px solid #e2d9ec; border-radius: 8px; background: #f3eef8; color: #17121d; font-size: 15px; font-weight: 700; box-shadow: 0 4px 16px #0003; }
 .addToCart:hover { background: #dfd5eb; }
 .cartLink { display: flex; width: fit-content; align-items: center; gap: 8px; min-height: 44px; margin: 14px 0 0 auto; font-size: 13px; color: #c5bbd3; }
 .cartLink:hover { color: #fff; }
-.description { margin-top: 48px; padding: 28px 0; border-top: 1px solid #29313e; }
+.description { margin-top: 24px; padding: 20px 0 0; border-top: 1px solid #29313e; }
 .description h2 { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
-.description p { max-width: 780px; color: #b8c1cf; font-size: 15px; line-height: 1.8; }
+.description p { color: #b8c1cf; font-size: 15px; line-height: 1.8; white-space: pre-line; overflow-wrap: anywhere; }
 .page button:focus-visible, .page a:focus-visible, .page input:focus-visible { outline: 2px solid #ddd6fe; outline-offset: 4px; }
 @media (max-width: 1023px) { .page { padding-top: 132px; } .layout { gap: 26px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .gallery { top: 136px; } .options { padding: 20px; } .imageFrame { padding: 16px; } .imageButton { min-height: 0; } }
-@media (max-width: 767px) { .page { padding: 104px 20px 48px; } .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; } .gallery { position: static; } .imageButton { aspect-ratio: 5 / 4; } .details h1 { margin-bottom: 20px; } .options { gap: 20px; } .description { margin-top: 32px; } }
+@media (max-width: 767px) { .page { padding: 104px 20px 48px; } .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; } .gallery { position: static; } .imageButton { aspect-ratio: 5 / 4; } .details h1 { margin-bottom: 20px; } .options { gap: 20px; } }

@@ -136,9 +136,9 @@ export const storefrontNl = {
     "Toegevoegd bij het afrekenen op basis van je adres",
   "This line ×": "Deze bestelregel ×",
   "(print only)": "(alleen afdruk)",
-  "Studio reference: wholesale discount":
-    "Studioreferentie: groothandelskorting",
-  "· margin indicator": "· marge-indicatie",
+  "Show slide": "Toon dia",
+  "Pause slideshow": "Diavoorstelling pauzeren",
+  "Play slideshow": "Diavoorstelling afspelen",
   "Add to Cart": "Toevoegen aan winkelwagen",
   "Missing payment session. If you completed payment, check your email for confirmation.":
     "Betaalsessie ontbreekt. Heb je betaald? Controleer dan je e-mail op een bevestiging.",
